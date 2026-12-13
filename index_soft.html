@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>深伝導ボディメソッドアカデミー｜エステ開業を本気で目指す方へ</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
+
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8D5A3;
+      --rose: #C07A85;
+      --rose-light: #E8C4CB;
+      --rose-pale: #FDF0F2;
+      --cream: #FDF8F2;
+      --beige: #F5EDE3;
+      --beige-dark: #E8DACE;
+      --warm-brown: #5C3D35;
+      --brown-mid: #8B6355;
+      --text: #3D2520;
+      --text-light: #7A5A52;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.9;
+    }
+
+    /* ═══════════════════════════════
+       PATTERN DEFINITIONS (CSS only)
+    ═══════════════════════════════ */
+
+    /* 細かいダイヤ格子 */
+    .pat-diamond {
+      background-color: var(--cream);
+      background-image:
+        linear-gradient(45deg, var(--rose-light) 1px, transparent 1px),
+        linear-gradient(-45deg, var(--rose-light) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* ドット */
+    .pat-dot {
+      background-color: var(--beige);
+      background-image: radial-gradient(var(--rose-light) 1.5px, transparent 1.5px);
+      background-size: 20px 20px;
+    }
+
+    /* 斜めストライプ */
+    .pat-stripe {
+      background-color: var(--beige);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 8px,
+        rgba(192,122,133,0.12) 8px,
+        rgba(192,122,133,0.12) 9px
+      );
+    }
+
+    /* 大きめ花格子 */
+    .pat-floral {
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(ellipse 6px 6px at 12px 12px, rgba(192,122,133,0.18) 100%, transparent 100%),
+        radial-gradient(ellipse 3px 3px at 6px 12px, rgba(192,122,133,0.1) 100%, transparent 100%),
+        radial-gradient(ellipse 3px 3px at 18px 12px, rgba(192,122,133,0.1) 100%, transparent 100%),
+        radial-gradient(ellipse 3px 3px at 12px 6px, rgba(192,122,133,0.1) 100%, transparent 100%),
+        radial-gradient(ellipse 3px 3px at 12px 18px, rgba(192,122,133,0.1) 100%, transparent 100%);
+      background-size: 24px 24px;
+    }
+
+    /* ═══════════════════════════════
+       HEADER
+    ═══════════════════════════════ */
+    header {
+      background: var(--warm-brown);
+      padding: 12px 24px;
+      text-align: center;
+      letter-spacing: 4px;
+      font-size: 11px;
+      color: var(--gold-light);
+    }
+
+    /* ═══════════════════════════════
+       HERO
+    ═══════════════════════════════ */
+    .hero {
+      position: relative;
+      padding: 100px 24px 140px;
+      text-align: center;
+      overflow: hidden;
+
+      /* 花格子パターン */
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(ellipse 5px 5px at 15px 15px, rgba(192,122,133,0.22) 100%, transparent 100%),
+        radial-gradient(ellipse 2.5px 2.5px at 7px 15px, rgba(192,122,133,0.12) 100%, transparent 100%),
+        radial-gradient(ellipse 2.5px 2.5px at 23px 15px, rgba(192,122,133,0.12) 100%, transparent 100%),
+        radial-gradient(ellipse 2.5px 2.5px at 15px 7px, rgba(192,122,133,0.12) 100%, transparent 100%),
+        radial-gradient(ellipse 2.5px 2.5px at 15px 23px, rgba(192,122,133,0.12) 100%, transparent 100%);
+      background-size: 30px 30px;
+    }
+
+    /* パターンの上に白いグラデーションオーバーレイ */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 80% at 50% 50%,
+        rgba(253,248,242,0.92) 0%,
+        rgba(253,248,242,0.75) 60%,
+        rgba(253,248,242,0.4) 100%);
+    }
+
+    /* 底の波形 */
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: var(--beige);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+
+    .hero-inner { position: relative; z-index: 1; }
+
+    .hero-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      color: var(--rose-light);
+      font-size: 13px;
+      letter-spacing: 6px;
+    }
+    .hero-ornament::before,
+    .hero-ornament::after {
+      content: '';
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--rose-light));
+    }
+    .hero-ornament::after { transform: scaleX(-1); }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 700;
+      line-height: 1.6;
+      margin-bottom: 24px;
+      color: var(--warm-brown);
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--rose);
+    }
+    .hero h1 span {
+      display: block;
+      font-size: 0.65em;
+      font-weight: 400;
+      color: var(--gold);
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--text-light);
+      max-width: 560px;
+      margin: 0 auto 48px;
+    }
+
+    .btn-main {
+      display: inline-block;
+      background: var(--rose);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 18px 56px;
+      border-radius: 40px;
+      text-decoration: none;
+      letter-spacing: 1px;
+      box-shadow: 0 6px 24px rgba(192,122,133,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-main:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(192,122,133,0.45); }
+
+    .btn-gold {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--warm-brown);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 18px 56px;
+      border-radius: 40px;
+      text-decoration: none;
+      letter-spacing: 1px;
+      box-shadow: 0 6px 24px rgba(201,168,76,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(201,168,76,0.45); }
+
+    .trust-row {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--text-light);
+    }
+    .trust-row span::before { content: '✦ '; color: var(--rose-light); }
+
+    /* ═══════════════════════════════
+       WAVE SEPARATOR
+    ═══════════════════════════════ */
+    .wave-sep {
+      display: block;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+      margin-bottom: -1px;
+    }
+    .wave-sep svg { display: block; width: 100%; }
+
+    /* ═══════════════════════════════
+       SECTION COMMON
+    ═══════════════════════════════ */
+    section { padding: 80px 24px; }
+    .container { max-width: 900px; margin: 0 auto; }
+
+    .sec-label {
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 6px;
+      color: var(--rose);
+      margin-bottom: 8px;
+    }
+    .sec-title {
+      text-align: center;
+      font-size: clamp(22px, 4vw, 36px);
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.5;
+      color: var(--warm-brown);
+    }
+    .sec-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 48px;
+      color: var(--rose-light);
+    }
+    .sec-ornament::before,
+    .sec-ornament::after {
+      content: '';
+      width: 50px;
+      height: 1px;
+      background: var(--rose-light);
+    }
+    .sec-ornament-icon { font-size: 14px; }
+
+    /* ═══════════════════════════════
+       PROBLEM
+    ═══════════════════════════════ */
+    .problem { background: var(--beige); }
+
+    .problem-list { list-style: none; max-width: 640px; margin: 0 auto; }
+    .problem-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 20px;
+      margin-bottom: 10px;
+      background: #fff;
+      border-radius: 12px;
+      font-size: 15px;
+      box-shadow: 0 2px 10px rgba(92,61,53,0.07);
+    }
+    .problem-list li::before {
+      content: '✦';
+      color: var(--rose);
+      font-size: 12px;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+    .problem-resolve {
+      text-align: center;
+      margin-top: 44px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--rose);
+    }
+
+    /* ═══════════════════════════════
+       WHY
+    ═══════════════════════════════ */
+    .why {
+      background-color: #fff;
+      background-image: radial-gradient(var(--beige-dark) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    .why-body { max-width: 680px; margin: 0 auto; }
+    .why-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 36px;
+    }
+    .why-chip {
+      background: var(--rose-pale);
+      border: 1px solid var(--rose-light);
+      color: var(--rose);
+      padding: 8px 22px;
+      border-radius: 24px;
+      font-size: 14px;
+    }
+    .why-arrow {
+      text-align: center;
+      font-size: 24px;
+      color: var(--rose-light);
+      margin-bottom: 24px;
+    }
+    .why-body p { font-size: 15px; color: var(--text-light); text-align: center; }
+    .why-body strong { color: var(--warm-brown); }
+
+    /* ═══════════════════════════════
+       MESSAGE (先輩の哲学)
+    ═══════════════════════════════ */
+    .message {
+      background-color: var(--rose-pale);
+      background-image:
+        linear-gradient(45deg, rgba(192,122,133,0.07) 1px, transparent 1px),
+        linear-gradient(-45deg, rgba(192,122,133,0.07) 1px, transparent 1px);
+      background-size: 20px 20px;
+      padding: 100px 24px;
+    }
+    .message-inner { max-width: 720px; margin: 0 auto; }
+    .message-lead {
+      text-align: center;
+      font-size: clamp(24px, 4.5vw, 40px);
+      font-weight: 700;
+      color: var(--warm-brown);
+      line-height: 1.6;
+      margin-bottom: 56px;
+    }
+    .message-lead em { font-style: normal; color: var(--rose); }
+    .message-body {
+      font-size: 16px;
+      color: var(--text-light);
+      line-height: 2.4;
+      text-align: center;
+    }
+    .message-body p { margin-bottom: 28px; }
+    .message-body strong { color: var(--warm-brown); }
+
+    .message-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 48px 40px;
+      margin: 48px 0;
+      box-shadow: 0 8px 40px rgba(192,122,133,0.12);
+      position: relative;
+    }
+    .message-card::before {
+      content: '❝';
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 60px;
+      color: var(--rose-light);
+      line-height: 1;
+    }
+    .message-card p {
+      font-size: clamp(15px, 2.2vw, 18px);
+      color: var(--warm-brown);
+      line-height: 2.2;
+      text-align: center;
+    }
+    .message-closing {
+      text-align: center;
+      font-size: clamp(18px, 3vw, 26px);
+      font-weight: 700;
+      color: var(--rose);
+      line-height: 1.9;
+      margin-top: 48px;
+    }
+
+    /* ═══════════════════════════════
+       RISK / WHY NOW
+    ═══════════════════════════════ */
+    .risk {
+      background: var(--warm-brown);
+      color: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .risk::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 10px,
+          rgba(255,255,255,0.03) 10px,
+          rgba(255,255,255,0.03) 11px
+        );
+    }
+    .risk .sec-label { color: var(--gold-light); }
+    .risk .sec-title { color: var(--cream); }
+    .risk .sec-ornament { color: rgba(232,213,163,0.4); }
+    .risk .sec-ornament::before,
+    .risk .sec-ornament::after { background: rgba(232,213,163,0.4); }
+
+    .risk-box {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(232,213,163,0.3);
+      border-radius: 16px;
+      padding: 36px;
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .risk-box p {
+      font-size: clamp(18px, 3vw, 26px);
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.7;
+    }
+    .risk-body { max-width: 720px; margin: 0 auto; }
+    .risk-body p { font-size: 15px; color: rgba(253,248,242,0.75); line-height: 2; margin-bottom: 20px; }
+    .risk-body strong { color: var(--cream); }
+    .risk-highlight {
+      background: rgba(255,255,255,0.07);
+      border-left: 3px solid var(--gold-light);
+      border-radius: 0 8px 8px 0;
+      padding: 20px 24px;
+      margin: 28px 0;
+      font-size: 14px;
+      color: rgba(253,248,242,0.75);
+      line-height: 2;
+    }
+    .risk-conclusion {
+      text-align: center;
+      font-size: clamp(17px, 2.5vw, 22px);
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-top: 40px;
+      line-height: 1.8;
+    }
+    .risk-note { font-size: 12px; color: rgba(253,248,242,0.4); text-align: center; margin-top: 20px; }
+
+    /* ═══════════════════════════════
+       CURRICULUM
+    ═══════════════════════════════ */
+    .curriculum {
+      background-color: var(--beige);
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 23px,
+          rgba(232,213,163,0.3) 23px,
+          rgba(232,213,163,0.3) 24px
+        );
+    }
+    .curriculum-list { display: flex; flex-direction: column; gap: 20px; }
+    .curriculum-item {
+      background: #fff;
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      box-shadow: 0 4px 20px rgba(92,61,53,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .curriculum-item:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(92,61,53,0.13); }
+    .curriculum-num {
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--rose-light);
+      line-height: 1;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      flex-shrink: 0;
+      width: 70px;
+    }
+    .curriculum-item h3 { font-size: 19px; margin-bottom: 8px; color: var(--warm-brown); }
+    .curriculum-item p { font-size: 14px; color: var(--text-light); }
+    .tag {
+      display: inline-block;
+      background: var(--rose-pale);
+      color: var(--rose);
+      border: 1px solid var(--rose-light);
+      font-size: 11px;
+      padding: 3px 12px;
+      margin-bottom: 10px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+    }
+
+    /* ═══════════════════════════════
+       TEPORA
+    ═══════════════════════════════ */
+    .tepora { background: var(--warm-brown); position: relative; overflow: hidden; }
+    .tepora::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(201,168,76,0.08) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+    }
+    .tepora .sec-label { color: var(--gold-light); }
+    .tepora .sec-title { color: var(--cream); }
+    .tepora .sec-ornament { color: rgba(232,213,163,0.3); }
+    .tepora .sec-ornament::before,
+    .tepora .sec-ornament::after { background: rgba(232,213,163,0.3); }
+    .tepora-intro { text-align: center; color: rgba(253,248,242,0.7); font-size: 14px; max-width: 580px; margin: 0 auto 48px; line-height: 2; }
+    .tepora-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; position: relative; }
+    .tepora-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: background 0.2s;
+    }
+    .tepora-card:hover { background: rgba(255,255,255,0.13); }
+    .tepora-card .icon { font-size: 36px; margin-bottom: 14px; }
+    .tepora-card h4 { color: var(--gold-light); margin-bottom: 8px; font-size: 15px; }
+    .tepora-card p { font-size: 13px; color: rgba(253,248,242,0.65); }
+
+    /* ═══════════════════════════════
+       PHILOSOPHY
+    ═══════════════════════════════ */
+    .philosophy {
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(var(--rose-light) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .philosophy-quote {
+      text-align: center;
+      font-size: clamp(18px, 3vw, 26px);
+      font-weight: 700;
+      color: var(--rose);
+      margin-bottom: 48px;
+      line-height: 1.8;
+    }
+    .philosophy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+    .philosophy-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 32px 24px;
+      box-shadow: 0 4px 20px rgba(192,122,133,0.1);
+      text-align: center;
+    }
+    .philosophy-card-icon { font-size: 36px; margin-bottom: 16px; }
+    .philosophy-card h3 { font-size: 17px; margin-bottom: 10px; color: var(--warm-brown); }
+    .philosophy-card p { font-size: 14px; color: var(--text-light); }
+
+    /* ═══════════════════════════════
+       TESTIMONIALS
+    ═══════════════════════════════ */
+    .testimonials { background: var(--beige); }
+    .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .testimonial-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(92,61,53,0.08);
+      position: relative;
+    }
+    .testimonial-top-bar {
+      width: 40px;
+      height: 3px;
+      background: var(--rose-light);
+      border-radius: 2px;
+      margin-bottom: 16px;
+    }
+    .testimonial-card p { font-size: 14px; color: var(--text-light); margin-bottom: 16px; }
+    .testimonial-meta { font-size: 12px; color: #aaa; }
+    .testimonial-meta strong { color: var(--rose); display: block; margin-bottom: 2px; font-size: 13px; }
+    .testimonial-stars { color: var(--gold); font-size: 14px; margin-bottom: 6px; }
+    .testimonial-type {
+      display: inline-block;
+      background: var(--rose-pale);
+      color: var(--rose);
+      border: 1px solid var(--rose-light);
+      font-size: 11px;
+      padding: 2px 10px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .testimonial-category {
+      font-size: 14px;
+      letter-spacing: 2px;
+      color: var(--warm-brown);
+      margin-bottom: 24px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .testimonial-category::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--beige-dark);
+    }
+
+    /* ═══════════════════════════════
+       OFFER
+    ═══════════════════════════════ */
+    .offer {
+      background: linear-gradient(145deg, #5C3D35 0%, #3D2520 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .offer::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(201,168,76,0.07) 2px, transparent 2px);
+      background-size: 30px 30px;
+    }
+    .offer .sec-label { color: var(--gold-light); }
+    .offer .sec-title { color: var(--cream); }
+    .offer .sec-ornament { color: rgba(232,213,163,0.3); }
+    .offer .sec-ornament::before, .offer .sec-ornament::after { background: rgba(232,213,163,0.3); }
+
+    .offer-card {
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(201,168,76,0.35);
+      border-radius: 24px;
+      padding: 48px 40px;
+      max-width: 520px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .offer-badge {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: var(--warm-brown);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 28px;
+      border-radius: 24px;
+      white-space: nowrap;
+      letter-spacing: 2px;
+    }
+    .offer-price {
+      font-size: 64px;
+      font-weight: 700;
+      color: var(--gold-light);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      line-height: 1;
+      margin: 20px 0;
+    }
+    .offer-price span { font-size: 28px; }
+    .offer-desc { color: rgba(253,248,242,0.7); font-size: 14px; margin-top: 12px; }
+    .offer-note { font-size: 12px; color: rgba(253,248,242,0.4); margin-top: 16px; }
+
+    /* ═══════════════════════════════
+       PROFILE
+    ═══════════════════════════════ */
+    .profile { background: var(--cream); }
+    .profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 36px; }
+    .profile-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 40px 32px;
+      box-shadow: 0 6px 30px rgba(92,61,53,0.1);
+      text-align: center;
+    }
+    .profile-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: var(--rose-pale);
+      border: 3px solid var(--rose-light);
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+    }
+    .profile-card h3 { font-size: 22px; color: var(--warm-brown); margin-bottom: 4px; }
+    .profile-role { font-size: 12px; color: var(--rose); letter-spacing: 2px; margin-bottom: 20px; }
+    .profile-card p { font-size: 14px; color: var(--text-light); text-align: left; }
+    .profile-quote {
+      background: var(--rose-pale);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 20px;
+      font-size: 14px;
+      color: var(--rose);
+      font-style: italic;
+      text-align: left;
+    }
+
+    /* ═══════════════════════════════
+       FLOW
+    ═══════════════════════════════ */
+    .flow { background: var(--beige); }
+    .flow-steps { display: flex; flex-direction: column; gap: 0; max-width: 600px; margin: 0 auto; }
+    .flow-step { display: flex; gap: 24px; align-items: flex-start; padding-bottom: 32px; position: relative; }
+    .flow-step:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 21px;
+      top: 46px;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--rose-light), transparent);
+    }
+    .flow-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--rose);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(192,122,133,0.35);
+    }
+    .flow-step h4 { font-size: 16px; color: var(--warm-brown); margin-bottom: 4px; }
+    .flow-step p { font-size: 14px; color: var(--text-light); }
+
+    /* ═══════════════════════════════
+       FAQ
+    ═══════════════════════════════ */
+    .faq { background: #fff; }
+    .faq-list { max-width: 700px; margin: 0 auto; }
+    details {
+      border-bottom: 1px solid var(--beige-dark);
+      padding: 20px 0;
+    }
+    summary {
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      color: var(--warm-brown);
+    }
+    .faq-q {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--rose-pale);
+      color: var(--rose);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    details[open] summary { color: var(--rose); }
+    .faq-answer {
+      padding: 16px 0 0 42px;
+      font-size: 14px;
+      color: var(--text-light);
+      display: flex;
+      gap: 14px;
+    }
+    .faq-a {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      color: var(--warm-brown);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ═══════════════════════════════
+       FINAL CTA
+    ═══════════════════════════════ */
+    .cta-final {
+      background: linear-gradient(160deg, #5C3D35 0%, #3D2520 100%);
+      color: var(--cream);
+      text-align: center;
+      padding: 100px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-final::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(192,122,133,0.1) 2px, transparent 2px);
+      background-size: 28px 28px;
+    }
+    .cta-final-inner { position: relative; }
+    .cta-final h2 { font-size: clamp(24px, 4vw, 40px); margin-bottom: 16px; color: var(--cream); }
+    .cta-final h2 em { font-style: normal; color: var(--gold-light); }
+    .cta-final p { color: rgba(253,248,242,0.7); margin-bottom: 44px; font-size: 15px; }
+
+    .form-box {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 20px;
+      padding: 32px;
+      max-width: 500px;
+      margin: 36px auto 0;
+    }
+    .form-box p { color: rgba(253,248,242,0.5); font-size: 13px; text-align: center; }
+
+    /* ═══════════════════════════════
+       FOOTER
+    ═══════════════════════════════ */
+    footer { background: var(--warm-brown); color: rgba(253,248,242,0.4); text-align: center; padding: 24px; font-size: 12px; }
+
+    /* ═══════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════ */
+    @media (max-width: 600px) {
+      .curriculum-item { flex-direction: column; }
+      .curriculum-num { font-size: 28px; width: auto; }
+      .trust-row { flex-direction: column; align-items: center; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>深伝導ボディメソッドアカデミー｜SHIN DENDŌ BODY METHOD ACADEMY</header>
+
+<!-- HERO (花格子パターン背景) -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-ornament">ESTHE PROFESSIONAL SCHOOL</div>
+    <h1>
+      <span>月商100万円を目指すエステティシャンのための</span>
+      身体を酷使しない、<br>
+      <em>実践型アカデミー</em>
+    </h1>
+    <p class="hero-sub">
+      業務用美容機器TEPORAの技術から、手技・栄養・集客サポートまで。<br>
+      各専門分野の講師が担当し、結果を出せる施術者へ育てます。
+    </p>
+    <a href="#contact" class="btn-main">無料個別相談に申し込む</a>
+    <div class="trust-row">
+      <span>押し売り一切なし</span>
+      <span>個別相談無料</span>
+      <span>未経験からOK</span>
+    </div>
+  </div>
+</section>
+
+<!-- 波形区切り -->
+<span class="wave-sep">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,30 C240,70 480,-10 720,30 C960,70 1200,-10 1440,30 L1440,60 L0,60 Z" fill="#F5EDE3"/>
+  </svg>
+</span>
+
+<!-- PROBLEM (ベージュ) -->
+<section class="problem">
+  <div class="container">
+    <p class="sec-label">PROBLEM</p>
+    <h2 class="sec-title">こんなお悩みはありませんか？</h2>
+    <div class="sec-ornament"><span class="sec-ornament-icon">✦</span></div>
+    <ul class="problem-list">
+      <li>エステの仕事に興味はあるが、どこで学べばいいかわからない</li>
+      <li>技術は学んだが、集客・SNSが苦手で開業に踏み出せない</li>
+      <li>機器を使った施術を提供したいが、操作を教えてくれる場所がない</li>
+      <li>お客様に「結果」を出せているか不安で、自信を持てない</li>
+      <li>美容の知識を深めたいが、栄養・睡眠まで学べるスクールがない</li>
+    </ul>
+    <p class="problem-resolve">そのすべてを、このアカデミーで解決できます。</p>
+  </div>
+</section>
+
+<!-- 波形区切り -->
+<span class="wave-sep" style="transform:scaleY(-1);display:block;">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,30 C240,70 480,-10 720,30 C960,70 1200,-10 1440,30 L1440,60 L0,60 Z" fill="#F5EDE3"/>
+  </svg>
+</span>
+
+<!-- WHY (ドットパターン) -->
+<section class="why">
+  <div class="container">
+    <p class="sec-label">WHY</p>
+    <h2 class="sec-title">なぜ、技術だけでは開業できないのか</h2>
+    <div class="sec-ornament"><span class="sec-ornament-icon">✦</span></div>
+    <div class="why-body">
+      <div class="why-chips">
+        <span class="why-chip">技術は習得した</span>
+        <span class="why-chip">でも集客できない</span>
+        <span class="why-chip">SNSで発信できない</span>
+        <span class="why-chip">結果の出し方が不安</span>
+      </div>
+      <div class="why-arrow">↓</div>
+      <p>
+        エステ開業に失敗する多くの方は、<strong>技術不足ではなく「技術以外」の準備不足</strong>が原因です。<br><br>
+        施術の質・身体の知識（栄養・睡眠）・SNSでの集客力——この三つが揃って初めて、<strong>お客様に選ばれ続けるエステティシャン</strong>になれます。<br><br>
+        このアカデミーは、その三つをまとめて習得できる場所です。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- RISK / WHY NOW (ダークブラウン＋斜めストライプ) -->
+<section class="risk">
+  <div class="container" style="position:relative;">
+    <p class="sec-label">WHY NOW</p>
+    <h2 class="sec-title">機械に頼るだけの時代から、<br>技術で選ばれるサロンへ。</h2>
+    <div class="sec-ornament"><span class="sec-ornament-icon">✦</span></div>
+    <div class="risk-box">
+      <p>その機械が使えなくなったとき、<br>あなたのサロンには何が残りますか？</p>
+    </div>
+    <div class="risk-body">
+      <p>美容業界は、常に変化しています。かつて多くのエステサロンで導入されていた<strong>HIFU（ハイフ）</strong>。高額な機器を導入していても、法規制の変化によって施術の継続が難しくなるケースが生まれました。</p>
+      <div class="risk-highlight">
+        2024年、厚生労働省が「医師以外による一定のHIFU施術は医師法に違反する」との見解を示し、エステサロンでの施術継続が困難になったケースが多数報告されています。
+      </div>
+      <p>だからこそ、今サロン経営者に必要なのは、<strong>機械だけに依存しない技術力</strong>。</p>
+      <p>本スクールでは、比較的導入しやすい価格帯の「<strong>中周波・深伝導（TEPORA）</strong>」と、身体の状態に合わせて施術する「<strong>次世代美骨BODYメソッド</strong>」を組み合わせた技術を学びます。</p>
+      <p>機械には買い替えやメンテナンスが必要ですが、<strong>身につけた手技は、経験を重ねるほど磨いていける自分自身の財産</strong>です。</p>
+      <p class="risk-conclusion">一生ものの手技こそ、<br>サロン経営を支える財産。</p>
+      <p class="risk-note">※ 機器の仕様や施術内容に応じた安全性・法令の確認を前提として施術を行うことを推奨しています。</p>
+    </div>
+  </div>
+</section>
+
+<!-- MESSAGE (ダイヤ格子パターン) -->
+<section class="message">
+  <div class="message-inner">
+    <p class="sec-label">MESSAGE</p>
+    <h2 class="message-lead">
+      <em>AI時代</em>だからこそ、<br>人の手の価値を。
+    </h2>
+    <div class="message-body">
+      <p>
+        AI、機械、ロボット。<br>
+        これから私たちの仕事を取り巻く環境は、<br>
+        想像以上のスピードで変わっていきます。
+      </p>
+      <p>
+        私は、機械を否定したいわけではありません。<br><br>
+        機械にしかできないこともある。<br>
+        <strong>人の手にしかできないこともある。</strong>
+      </p>
+      <p>
+        だからこそ私は今、<br>
+        <strong>「人にしかできない技術」を持つことに、大きな価値がある</strong><br>
+        と考えています。
+      </p>
+    </div>
+
+    <div class="message-card">
+      <p>
+        疲れたとき、身体がつらいとき、<br>
+        頑張り続けて少し心まで疲れてしまったとき。<br><br>
+        人は、人の温もりに安心する。<br><br>
+        手から伝わる温度。<br>
+        身体の小さな変化を感じ取る感覚。<br>
+        その日の状態に合わせて変える力。<br>
+        そして「この人に任せたい」と思える安心感。<br><br>
+        それは、技術がどれだけ進化しても、<br>
+        <strong>人だからこそ届けられる価値です。</strong>
+      </p>
+    </div>
+
+    <div class="message-body">
+      <p>
+        だから今のうちに、<br>
+        機械だけに頼らず、自分の手で結果を出せる技術を身につけてほしい。<br><br>
+        一度身につけた技術は、自分自身の財産になる。<br>
+        時代が変わっても、場所が変わっても、<br>
+        自分の「手」があれば仕事ができる。
+      </p>
+    </div>
+
+    <p class="message-closing">
+      AI時代に、あえて人の手を磨く。<br><br>
+      機械だけでは届けられないものを、人の手で。<br>
+      一生ものの「手」を、あなたの武器に。
+    </p>
+  </div>
+</section>
+
+<!-- CURRICULUM (横罫線パターン) -->
+<section class="curriculum">
+  <div class="container">
+    <p class="sec-label">CURRICULUM</p>
+    <h2 class="sec-title">カリキュラム4本柱</h2>
+    <div class="sec-ornament"><span class="sec-ornament-icon">✦</span></div>
+    <div class="curriculum-list">
+
+      <div class="curriculum-item">
+        <div class="curriculum-num">01</div>
+        <div>
+          <span class="tag">機器操作</span>
+          <h3>TEPORAマシン使いこなし講座</h3>
+          <p>微弱電流×ハンドトリートメントを組み合わせた業務用美容機器「TEPORA（テポラ）」の基本操作から応用まで習得。ボディ・フェイシャル・ヘッドスパの3モードをマスターし、サロンメニューに即導入できるレベルを目指します。</p>
+        </div>
+      </div>
+
+      <div class="curriculum-item">
+        <div class="curriculum-num">02</div>
+        <div>
+          <span class="tag">手技</span>
+          <h3>次世代美骨BODYメソッド（ボディケア・痩身）</h3>
+          <p>骨格・姿勢へのアプローチを軸にした「次世代美骨BODYメソッド」を直接習得。身体の状態を見極め、お客様一人ひとりに合わせた施術設計を学びます。機械に頼らず手技だけで結果を出せる力は、時代が変わっても色褪せない一生の財産になります。</p>
+        </div>
+      </div>
+
+      <div class="curriculum-item">
+        <div class="curriculum-num">03</div>
+        <div>
+          <span class="tag">インナーケア</span>
+          <h3>栄養・睡眠講座</h3>
+          <p>「施術だけでは限界がある」——その壁を越えるのが、身体の内側からのアプローチです。美容に特化した栄養学と睡眠の質向上メソッドを習得し、お客様へのホームケアアドバイスでリピート率を高めます。他のサロンとの決定的な差別化ポイントになります。</p>
+        </div>
+      </div>
+
+      <div class="curriculum-item">
+        <div class="curriculum-num">04</div>
+        <div>
+          <span class="tag">AI・自動化</span>
+          <h3>AIを使ったサロン業務自動化講座</h3>
+          <p>施術に集中するために、バックヤードをAIで自動化します。SNS投稿の自動生成・予約投稿／LINE・DM返信の自動化／顧客カルテ・予約管理／請求・売上管理——これらを使いやすいツールで仕組み化し、「一人でも回るサロン」の土台をつくります。</p>
+        </div>
+      </div>
+
+      <div class="curriculum-item">
+        <div class="curriculum-num">05</div>
+        <div>
+          <span class="tag">経営サポート</span>
+          <h3>サロン経営コンサルティング</h3>
+          <p>サロン経営のプロがあなたの開業・売上アップを直接サポート。グループコンサルで他の受講生の事例も学びながら、メニュー設計・単価アップ・リピート戦略まで実践的に取り組みます。「月商100万円」を具体的な数字として達成するための道筋を、一緒に描きます。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TEPORA (ダークブラウン＋ドットパターン) -->
+<section class="tepora">
+  <div class="container" style="position:relative;">
+    <p class="sec-label">TECHNOLOGY</p>
+    <h2 class="sec-title">業務用美容機器 TEPORA（テポラ）</h2>
+    <div class="sec-ornament"><span class="sec-ornament-icon">✦</span></div>
+    <p class="tepora-intro">
+      「ふたつのちからで、触れるだけでは届かない深さへ」<br><br>
+      セラピストの手を通じて中周波を流す「深伝導」技術を持つ美容機器。<br>
+      高額な機器と比べ比較的導入しやすい価格帯でありながら、インナーマッスルまで届くアプローチが可能です。
+    </p>
+    <div class="tepora-grid">
+      <div class="tepora-card">
+        <div class="icon">⚡</div>
+        <h4>微弱電流テクノロジー</h4>
+        <p>低・中周波でインナーマッスル・アウターマッスル両層にアプローチ</p>
+      </div>
+      <div class="tepora-card">
+        <div class="icon">🩸</div>
+        <h4>血行・リンパ促進</h4>
+        <p>むくみ・くすみ改善補助、自律神経バランスのサポート</p>
+      </div>
+      <div class="tepora-card">
+        <div class="icon">💆</div>
+        <h4>3モード対応</h4>
+        <p>ボディ・フェイシャル・ヘッドスパを1台でカバー</p>
+      </div>
+      <div class="tepora-card">
+        <div class="icon">✨</div>
+        <h4>美容成分の浸透促進</h4>
+        <p>美容液・育毛剤の浸透率を高め、施術効果を最大化</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY (ドットパターン) -->
+<section class="philosophy">
+  <div class="container">
+    <p class="sec-label">PHILOSOPHY</p>
+    <h2 class="sec-title">アカデミーの想い</h2>
+    <div class="sec-ornament"><span class="sec-ornament-icon">✦</span></div>
+    <p class="philosophy-quote">「本物の技術は、人を幸せにする力がある。」</p>
+    <div class="philosophy-grid">
+      <div class="philosophy-card">
+        <div class="philosophy-card-icon">📖</div>
+        <h3>技術に、根拠を持たせる</h3>
+        <p>感覚だけに頼った施術ではなく、なぜこの施術が効くのかを言語化できるエステティシャンを育てます。理論と実践の両立が、長く選ばれる技術者の土台です。</p>
+      </div>
+      <div class="philosophy-card">
+        <div class="philosophy-card-icon">🌿</div>
+        <h3>身体の内側まで、整える</h3>
+        <p>外からの施術だけでなく、栄養・睡眠の知識でお客様の日常にまで寄り添えるプロを目指します。それが他店との、決定的な差になります。</p>
+      </div>
+      <div class="philosophy-card">
+        <div class="philosophy-card-icon">🤝</div>
+        <h3>開業まで、一緒に歩く</h3>
+        <p>技術の習得で終わりではありません。SNS・集客・サロン運営まで、開業後も伴走し続けます。あなたの夢の実現が、私たちのゴールです。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <p class="sec-label">VOICE</p>
+    <h2 class="sec-title">お客様・オーナーの声</h2>
+    <div class="sec-ornament"><span class="sec-ornament-icon">✦</span></div>
+
+    <p class="testimonial-category">施術を受けたお客様より</p>
+    <div class="testimonial-grid">
+      <div class="testimonial-card"><div class="testimonial-top-bar"></div><p>【施術を受けたお客様の声をここに記載してください】</p><div class="testimonial-meta"><strong>〇〇代 女性</strong>職業・状況など</div></div>
+      <div class="testimonial-card"><div class="testimonial-top-bar"></div><p>【施術を受けたお客様の声をここに記載してください】</p><div class="testimonial-meta"><strong>〇〇代 女性</strong>職業・状況など</div></div>
+      <div class="testimonial-card"><div class="testimonial-top-bar"></div><p>【施術を受けたお客様の声をここに記載してください】</p><div class="testimonial-meta"><strong>〇〇代 女性</strong>職業・状況など</div></div>
+    </div>
+
+    <p class="testimonial-category" style="margin-top:56px;">TEPORAを導入したサロンオーナーより</p>
+    <div class="testimonial-grid">
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <span class="testimonial-type">美容室</span>
+        <p>時代の変化の中で、従来メニューだけでは厳しさを感じていましたが、新しい価値を提供したいと思いテポラの導入を決めました。ヘッドスパやエステ、肩こりへのアプローチなど、他店との差別化だけでなく、お客様のお悩みに対応できるようになり、関係性もより深まっています。</p>
+        <div class="testimonial-meta"><strong>美容師 眞神 博久さま</strong>hair+cafe KouHaku.［栃木県］</div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <span class="testimonial-type">理・美容室</span>
+        <p>男のリトリート空間をコンセプトにした新店舗で、スパをセットにしたメニューに活用しています。芯からほぐし、疲れなどの悩み改善にまでつなげることができるため、自信を持って提供できます。長い目で見て、自身の負荷軽減も良いと思います。</p>
+        <div class="testimonial-meta"><strong>理容師 平野 政明さま</strong>Ancréal［兵庫県］</div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <span class="testimonial-type">エステサロン</span>
+        <p>体験して、緩みにくかった肩や首が緩み、姿勢が整ったことに驚きました。よくあるマシンとは違い、静かで心地よい施術ながら、結果がはっきり出る点に納得しました。自律神経にも働きかける、現代に必要な基本トリートメントだと感じています。</p>
+        <div class="testimonial-meta"><strong>エステティシャン 駒村 智恵子さま</strong>横浜タラソテラピー凪［神奈川県］</div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <span class="testimonial-type">頭痛専門サロン</span>
+        <p>小学生から大人まで幅広く安心して受けられ、施術の幅が広がりました。「体が軽くなった」「体の芯から温まり、巡りが良くなった」との声をいただいています。反り腰でお悩みの方も、施術後は「自然と良い姿勢で立てている」と変化を実感されています。</p>
+        <div class="testimonial-meta"><strong>院長 柳澤 恵さま</strong>Qiara頭痛専門院［愛知県］</div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <span class="testimonial-type">ボディ・フェイシャルサロン</span>
+        <p>テポラを導入してから、手技だけでは届きにくかった深部のコリや巡りに対してもアプローチできるようになりました。単価２万円前後でも継続して選ばれる施術として、サロンの軸になっています。</p>
+        <div class="testimonial-meta"><strong>スクール講師・セラピスト 柘植 優子さま</strong>自律神経ケアサロン Haru［愛知県］</div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <span class="testimonial-type">鍼灸サロン</span>
+        <p>テポラは鍼灸や手技と相性がよく、「心身を整える」という当院の理念にも通じています。当初は補助的な使用を想定していましたが、単独でも変化を実感する方が多くメニュー化しました。結果として信頼が深まり、継続的な来院につながっています。</p>
+        <div class="testimonial-meta"><strong>鍼灸師 石田 舞さま</strong>lumière［大阪府］</div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>最初は半信半疑でしたが、実際に施術を受けて身体の変化に驚きました。身体の使い方や筋肉へのアプローチが理にかなっていて、整形外科医にも施術内容を話したところ、とても興味を持ってもらえました。美容だけではなく、不調改善や身体のメンテナンスとしても非常に価値のある技術だと思います。</p>
+        <div class="testimonial-meta"><strong>歯科医師</strong></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="offer">
+  <div class="container" style="position:relative;">
+    <p class="sec-label">LIMITED OFFER</p>
+    <h2 class="sec-title">初回無料個別相談 実施中</h2>
+    <div class="sec-ornament"><span class="sec-ornament-icon">✦</span></div>
+    <div class="offer-card">
+      <span class="offer-badge">毎月先着5名様限定</span>
+      <p style="font-size:14px;color:rgba(253,248,242,0.65);margin-bottom:16px;">
+        通常有料の個別カウンセリング（60分）を<br>
+        <strong style="color:var(--gold-light)">今月のみ無料</strong>でご提供します
+      </p>
+      <div class="offer-price">¥<span>0</span></div>
+      <p class="offer-desc">カリキュラム詳細・受講費用・スケジュールなど<br>どんなご質問にもお答えします</p>
+      <p class="offer-note">※初回ご相談の方限定。お一人様1回のみ。</p>
+    </div>
+    <br><br>
+    <a href="#contact" class="btn-gold">今すぐ無料相談を予約する</a>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section class="profile">
+  <div class="container">
+    <p class="sec-label">INSTRUCTOR</p>
+    <h2 class="sec-title">講師プロフィール</h2>
+    <div class="sec-ornament"><span class="sec-ornament-icon">✦</span></div>
+    <div class="profile-grid">
+
+      <div class="profile-card">
+        <div class="profile-avatar">👩</div>
+        <h3>【先輩のお名前】</h3>
+        <p class="profile-role">エステ手技 / TEPORA担当</p>
+        <p>
+          メルセデス・ベンツで女性初の営業職としてキャリアをスタートし、当時その活動が会報にも掲載される。<br><br>
+          その後、外資系保険業界、美容・健康業界へと活動の場を広げ、30年以上にわたり「人と向き合い、信頼を築き、結果につなげる仕事」に携わる。<br><br>
+          現在は東京・月島で「salon ティアラ」を運営。美容整体、オールハンド痩身、骨格・姿勢へのアプローチ、栄養学など、これまで培ってきた経験と技術を組み合わせ、40代以降の女性を中心に「痩せるだけではなく、身体そのものを整える」施術を提供している。
+        </p>
+        <p class="profile-quote">
+          「技術を身につけ、それを仕事として選ばれる力に変えること」までを大切にしています。
+        </p>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-avatar">👩</div>
+        <h3>【あなたのお名前】</h3>
+        <p class="profile-role">栄養・睡眠 / AI・サロン自動化担当</p>
+        <p>
+          ITエンジニアとしてのキャリアをベースに、健康・栄養・睡眠の分野へと活動を広げる。<br><br>
+          スキルシェアサービス「ストアカ」にてAI・栄養睡眠講座を開催し、累計350名以上に指導。その実績を認められ、23年以上・のべ7万5,000人以上の受講生を誇る「AI自動集客の学校」（旧：Zoom集客の学校）にて、AI・栄養睡眠講座の講師を務める。<br><br>
+          「身体の内側を整えることが、人生のパフォーマンスを変える」という信念のもと、栄養学と睡眠科学を組み合わせた独自のアプローチを提唱。エンジニアの視点から、AIツールを使ったサロン業務の自動化を得意とする。
+        </p>
+        <p class="profile-quote">
+          「良い技術は、仕組みと組み合わさって初めて、安定した収入になる。」
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="flow">
+  <div class="container">
+    <p class="sec-label">HOW TO START</p>
+    <h2 class="sec-title">受講までの流れ</h2>
+    <div class="sec-ornament"><span class="sec-ornament-icon">✦</span></div>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="flow-circle">1</div>
+        <div>
+          <h4>無料個別相談に申し込む（LINEまたはフォームから）</h4>
+          <p>費用・内容・スケジュールなど、なんでもご質問いただけます。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-circle">2</div>
+        <div>
+          <h4>オンライン or 対面で個別相談（約60分・無料）</h4>
+          <p>あなたの目標・現状をヒアリングし、最適なカリキュラムをご提案します。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-circle">3</div>
+        <div>
+          <h4>受講プランの決定・お申し込み</h4>
+          <p>ご納得いただいたうえでお申し込みをお願いします。開始日はご都合に合わせて調整できます。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-circle">4</div>
+        <div>
+          <h4>受講スタート → 開業へ</h4>
+          <p>4つのカリキュラムで技術・知識・集客力を身につけ、自信を持って開業へ。卒業後もサポートします。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <p class="sec-label">FAQ</p>
+    <h2 class="sec-title">よくある質問</h2>
+    <div class="sec-ornament"><span class="sec-ornament-icon">✦</span></div>
+    <div class="faq-list">
+      <details>
+        <summary><span class="faq-q">Q</span>エステ未経験でも受講できますか？</summary>
+        <div class="faq-answer"><span class="faq-a">A</span><span>はい、未経験の方でも受講いただけます。基礎から丁寧に指導しますのでご安心ください。まずは個別相談でお気軽にご相談ください。</span></div>
+      </details>
+      <details>
+        <summary><span class="faq-q">Q</span>受講はオンラインですか？対面ですか？</summary>
+        <div class="faq-answer"><span class="faq-a">A</span><span>カリキュラムによって異なります。手技・機器操作は対面でのご受講が必須です。栄養・SNS講座はオンラインにも対応しています。</span></div>
+      </details>
+      <details>
+        <summary><span class="faq-q">Q</span>受講費用はどのくらいですか？</summary>
+        <div class="faq-answer"><span class="faq-a">A</span><span>受講カリキュラムの組み合わせや期間により異なります。個別相談で詳しくお伝えします。まずはお気軽にご連絡ください。</span></div>
+      </details>
+      <details>
+        <summary><span class="faq-q">Q</span>仕事や育児をしながら通えますか？</summary>
+        <div class="faq-answer"><span class="faq-a">A</span><span>はい。受講スケジュールはご都合に合わせて調整可能です。週1回〜受講いただいている方も多くいます。</span></div>
+      </details>
+      <details>
+        <summary><span class="faq-q">Q</span>卒業後のサポートはありますか？</summary>
+        <div class="faq-answer"><span class="faq-a">A</span><span>卒業後も集客・SNS・経営に関するご相談をお受けしています。開業後も安心してサポートを受けられる環境を整えています。</span></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-final" id="contact">
+  <div class="cta-final-inner container">
+    <h2>次は、<em>あなた</em>が<br>夢を現実にする番です。</h2>
+    <p>まずは無料個別相談から。LINEでお気軽にご相談ください。<br>押し売りは一切しません。</p>
+    <a href="https://lin.ee/XXXXXXXX" class="btn-gold">LINEで無料相談する</a>
+    <div class="trust-row" style="margin-top:20px;">
+      <span style="color:rgba(253,248,242,0.5);">押し売り一切なし</span>
+      <span style="color:rgba(253,248,242,0.5);">個別相談無料</span>
+      <span style="color:rgba(253,248,242,0.5);">未経験からOK</span>
+    </div>
+    <div class="form-box">
+      <p>▼ お問い合わせフォーム<br><br>ここにGoogle フォームの埋め込みコードを貼り付けてください。</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 深伝導ボディメソッドアカデミー All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
